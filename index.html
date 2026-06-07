@@ -479,48 +479,62 @@
                 return card;
             }
 
-            // Теперь открытие модального окна извлекает видео напрямую из БД
+            // Исправлено: убраны назойливые alert'ы
             async function openModalForVideo(id) {
                 try {
                     const record = await getVideoFromDB(id);
                     if (!record || !record.blob) {
-                        alert('Видео не найдено в хранилище.');
+                        // Если видео пропало, просто закрываем (не показываем alert)
+                        closeModal();
                         return;
                     }
-                    // Создаём свежий Blob URL
+                    // Очищаем предыдущий URL
                     if (currentPlayingUrl) {
                         URL.revokeObjectURL(currentPlayingUrl);
+                        currentPlayingUrl = null;
                     }
                     const blobUrl = URL.createObjectURL(record.blob);
                     currentPlayingUrl = blobUrl;
 
+                    // Убираем все предыдущие обработчики
+                    modalVideo.oncanplay = null;
+                    modalVideo.onerror = null;
+
                     modalVideo.src = blobUrl;
                     modalVideo.load();
+
                     // Ждём, пока видео можно будет воспроизвести
                     modalVideo.oncanplay = () => {
                         modalVideo.play().catch(() => {
-                            // Браузер заблокировал автовоспроизведение — пользователь нажмёт play вручную
+                            // Браузер заблокировал автовоспроизведение – пользователь нажмёт play вручную
                         });
                     };
+
+                    // Если не удалось загрузить – просто тихо закрываем модалку
                     modalVideo.onerror = () => {
-                        alert('Не удалось загрузить видео. Возможно, файл повреждён.');
                         closeModal();
                     };
+
                     modalOverlay.classList.add('active');
                     document.body.style.overflow = 'hidden';
                 } catch (e) {
-                    alert('Ошибка при открытии видео.');
-                    console.error(e);
+                    // Любая ошибка – просто закрываем, без сообщений
+                    closeModal();
                 }
             }
 
             function closeModal() {
+                // Убираем обработчики, чтобы при очистке src не сработал onerror
+                modalVideo.oncanplay = null;
+                modalVideo.onerror = null;
                 modalVideo.pause();
                 if (currentPlayingUrl) {
                     URL.revokeObjectURL(currentPlayingUrl);
                     currentPlayingUrl = null;
                 }
-                modalVideo.src = '';
+                // Безопасная очистка
+                modalVideo.removeAttribute('src');
+                modalVideo.load();
                 modalOverlay.classList.remove('active');
                 document.body.style.overflow = '';
             }
