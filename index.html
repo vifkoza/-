@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>Видео моменты с тобой</title>
+
+    <!-- Рукописный шрифт Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --border: #1a1a1a;
+            --accent: #1a1a1a;
+            --muted: #666666;
+            --card-bg: #fafafa;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --safe-inset-top: env(safe-area-inset-top, 0px);
+            --safe-inset-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-inset-left: env(safe-area-inset-left, 0px);
+            --safe-inset-right: env(safe-area-inset-right, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Caveat', 'Segoe Script', 'Comic Sans MS', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: 0.01em;
+            padding: calc(20px + var(--safe-inset-top)) calc(20px + var(--safe-inset-right)) calc(20px + var(--safe-inset-bottom)) calc(20px + var(--safe-inset-left));
+            user-select: none;
+            position: relative;
+        }
+
+        /* Декоративные следы лапок */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.35'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.28' transform='rotate(25 50 50)'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.32' transform='rotate(-20 50 50)'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.3' transform='rotate(45 50 50)'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.25' transform='rotate(-35 50 50)'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000000' fill-opacity='0.33'%3E%3Cellipse cx='50' cy='72' rx='16' ry='18'/%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='9' ry='11'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E");
+            background-position: 
+                5% 8%, 23% 18%, 48% 10%, 72% 22%, 12% 35%, 55% 42%, 80% 12%, 33% 55%, 68% 65%,
+                90% 38%, 18% 72%, 60% 78%, 85% 58%, 42% 85%, 7% 88%, 75% 92%, 25% 45%, 93% 5%,
+                50% 80%, 10% 55%;
+            background-size: 22px 22px;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            padding: 30px 20px 50px;
+        }
+
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+            font-weight: 600;
+            line-height: 1.15;
+            display: inline-block;
+            padding: 0 16px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* Кнопка загрузки из галереи */
+        .upload-btn {
+            width: 100%;
+            max-width: 480px;
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 38px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            touch-action: manipulation;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upload-btn:hover {
+            background: rgba(0, 0, 0, 0.02);
+            border-style: solid;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .upload-btn:active {
+            transform: scale(0.97);
+        }
+
+        .upload-icon {
+            font-size: 2.8rem;
+        }
+
+        .upload-text {
+            font-size: 1.7rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .upload-hint {
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        #galleryInput {
+            display: none;
+        }
+
+        .video-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .video-grid:empty {
+            display: none;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--muted);
+            opacity: 0.5;
+            padding: 20px;
+        }
+
+        .video-grid:empty ~ .empty-state {
+            display: block;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border: 1.5px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition);
+            aspect-ratio: 9 / 16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            touch-action: manipulation;
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            z-index: 5;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-card:hover .delete-btn {
+            opacity: 1;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .delete-btn {
+                opacity: 0.7;
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .play-overlay {
+            position: absolute;
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.9);
+            opacity: 0;
+            transition: opacity var(--transition);
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+        }
+
+        .video-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        /* Модальный плеер – поддерживает звук и fullscreen */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            backdrop-filter: blur(6px);
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 88vh;
+            transform: scale(0.9);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content video {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            background: #000;
+            /* controls уже содержат кнопку fullscreen */
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -44px;
+            right: -4px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        @media (max-width: 600px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Видео моменты с тобой</h1>
+            <p class="subtitle">нажми на видео, чтобы посмотреть со звуком</p>
+        </div>
+
+        <!-- Единственная кнопка -->
+        <div class="upload-btn" id="galleryBtn">
+            <span class="upload-icon">🖼️</span>
+            <span class="upload-text">Из галереи</span>
+            <span class="upload-hint">выбрать видео</span>
+        </div>
+        <input type="file" id="galleryInput" accept="video/*" multiple>
+
+        <!-- Сетка видео -->
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="empty-state" id="emptyState">
+            ✦ пока нет ни одного видео ✦<br>загрузи первый момент
+        </div>
+    </div>
+
+    <!-- Модальный плеер (со звуком и fullscreen) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <!-- controls – уже включает кнопку полноэкранного режима -->
+            <video id="modalVideo" controls playsinline></video>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const DB_NAME = 'VideoMomentsDB';
+            const DB_VERSION = 1;
+            const STORE_NAME = 'videos';
+
+            let db = null;
+
+            async function openDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(DB_NAME, DB_VERSION);
+                    request.onupgradeneeded = (event) => {
+                        const database = event.target.result;
+                        if (!database.objectStoreNames.contains(STORE_NAME)) {
+                            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                        }
+                    };
+                    request.onsuccess = (event) => { db = event.target.result; resolve(db); };
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            }
+
+            function saveVideoToDB(blob, fileName) {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([STORE_NAME], 'readwrite');
+                    const store = transaction.objectStore(STORE_NAME);
+                    const record = { blob, fileName, timestamp: Date.now() };
+                    const request = store.add(record);
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            function getAllVideosFromDB() {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([STORE_NAME], 'readonly');
+                    const store = transaction.objectStore(STORE_NAME);
+                    const request = store.getAll();
+                    request.onsuccess = () => resolve(request.result || []);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            function deleteVideoFromDB(id) {
+                return new Promise((resolve) => {
+                    const transaction = db.transaction([STORE_NAME], 'readwrite');
+                    const store = transaction.objectStore(STORE_NAME);
+                    store.delete(id).onsuccess = () => resolve();
+                });
+            }
+
+            const galleryBtn = document.getElementById('galleryBtn');
+            const galleryInput = document.getElementById('galleryInput');
+            const videoGrid = document.getElementById('videoGrid');
+            const emptyState = document.getElementById('emptyState');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalClose = document.getElementById('modalClose');
+
+            const blobUrlMap = new Map();
+
+            function createVideoCard(videoData) {
+                const { id, blob, fileName } = videoData;
+                let blobUrl = blobUrlMap.has(id) ? blobUrlMap.get(id).url : URL.createObjectURL(blob);
+                blobUrlMap.set(id, { url: blobUrl, fileName });
+
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.setAttribute('data-id', id);
+
+                const videoEl = document.createElement('video');
+                videoEl.src = blobUrl;
+                videoEl.muted = true;
+                videoEl.loop = true;
+                videoEl.playsInline = true;
+                videoEl.setAttribute('playsinline', '');
+                videoEl.preload = 'metadata';
+                videoEl.play().catch(() => {});
+
+                const playOverlay = document.createElement('span');
+                playOverlay.className = 'play-overlay';
+                playOverlay.textContent = '▶';
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '✕';
+                deleteBtn.title = 'Удалить видео';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeVideo(id, card);
+                });
+
+                card.appendChild(videoEl);
+                card.appendChild(playOverlay);
+                card.appendChild(deleteBtn);
+                card.addEventListener('click', () => openModal(blobUrl, fileName));
+                return card;
+            }
+
+            function openModal(blobUrl) {
+                // В модальном окне видео без muted – будет звук
+                modalVideo.src = blobUrl;
+                modalVideo.load();
+                // Пытаемся запустить воспроизведение (со звуком)
+                modalVideo.play().catch(() => {});
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalVideo.pause();
+                modalVideo.src = '';
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+            async function removeVideo(id, cardElement) {
+                cardElement.style.opacity = '0';
+                cardElement.style.transform = 'scale(0.8)';
+                cardElement.style.pointerEvents = 'none';
+                setTimeout(async () => {
+                    await deleteVideoFromDB(id);
+                    if (blobUrlMap.has(id)) {
+                        URL.revokeObjectURL(blobUrlMap.get(id).url);
+                        blobUrlMap.delete(id);
+                    }
+                    cardElement.remove();
+                    updateEmptyState();
+                }, 300);
+            }
+
+            function updateEmptyState() {
+                emptyState.style.display = videoGrid.children.length > 0 ? 'none' : 'block';
+            }
+
+            async function loadAllVideos() {
+                const videos = await getAllVideosFromDB();
+                videos.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                videoGrid.innerHTML = '';
+                blobUrlMap.forEach(entry => URL.revokeObjectURL(entry.url));
+                blobUrlMap.clear();
+                videos.forEach(v => videoGrid.appendChild(createVideoCard(v)));
+                updateEmptyState();
+            }
+
+            async function addVideoFiles(files) {
+                const validFiles = Array.from(files).filter(f => f.type.startsWith('video/'));
+                if (!validFiles.length) return alert('Выберите видеофайлы');
+                for (const file of validFiles) {
+                    const id = await saveVideoToDB(file, file.name);
+                    const card = createVideoCard({ id, blob: file, fileName: file.name, timestamp: Date.now() });
+                    videoGrid.insertBefore(card, videoGrid.firstChild);
+                }
+                updateEmptyState();
+            }
+
+            // Единственная кнопка
+            galleryBtn.addEventListener('click', () => galleryInput.click());
+            galleryInput.addEventListener('change', () => {
+                if (galleryInput.files.length) {
+                    addVideoFiles(galleryInput.files);
+                    galleryInput.value = '';
+                }
+            });
+
+            // Drag & drop для десктопа
+            document.addEventListener('dragover', e => e.preventDefault());
+            document.addEventListener('drop', e => {
+                e.preventDefault();
+                if (e.dataTransfer.files.length) addVideoFiles(e.dataTransfer.files);
+            });
+
+            // Старт
+            openDB().then(loadAllVideos).catch(() => {
+                emptyState.textContent = '⚠️ Не удалось загрузить сохранённые видео';
+                emptyState.style.display = 'block';
+            });
+
+            window.addEventListener('beforeunload', () => {
+                blobUrlMap.forEach(entry => URL.revokeObjectURL(entry.url));
+            });
+        })();
+    </script>
+</body>
+</html>
